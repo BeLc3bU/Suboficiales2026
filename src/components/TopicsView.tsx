@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { BookOpen, CheckCircle2, Clock, Lightbulb, Play, Search, Timer } from 'lucide-react';
+import { ArrowRight, BookMarked, BookOpen, CheckCircle2, Clock, Lightbulb, Play, Search, Timer } from 'lucide-react';
 import type { TopicProgressSummary } from '@/hooks/useAppState';
 import type { QuizMode, StudyData, Topic } from '@/types';
 import { resolveStudySheet } from '@/utils/studySheetResolver';
@@ -10,6 +10,7 @@ interface TopicsViewProps {
   getTopicProgress: (topicId: string, topicTitle?: string) => TopicProgressSummary;
   onStartTopicQuiz: (topic: Topic, mode: QuizMode) => void;
   onOpenStudySheet: (topicId: string) => void;
+  onOpenTheory: () => void;
 }
 
 export function TopicsView({
@@ -18,6 +19,7 @@ export function TopicsView({
   getTopicProgress,
   onStartTopicQuiz,
   onOpenStudySheet,
+  onOpenTheory,
 }: TopicsViewProps) {
   const [blockFilter, setBlockFilter] = useState<string>('all');
   const [search, setSearch] = useState('');
@@ -70,6 +72,31 @@ export function TopicsView({
             className="w-full rounded-xl border border-slate-200 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder:text-slate-400 focus:border-blue-500 focus:outline-none dark:border-slate-700 dark:bg-slate-900 dark:text-white"
           />
         </div>
+      </div>
+
+      {/* Banner transversal de Teoría */}
+      <div className="flex flex-col justify-between gap-3 rounded-2xl border border-blue-200/80 bg-blue-50/70 p-4 sm:flex-row sm:items-center dark:border-blue-900/60 dark:bg-blue-950/30">
+        <div className="flex items-start gap-3 sm:items-center">
+          <div className="rounded-xl bg-blue-600/10 p-2 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300">
+            <BookMarked className="h-5 w-5" />
+          </div>
+          <div>
+            <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+              ¿Dudando entre tiempos verbales?
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              Consulta la Ficha Rápida 3×3 (Presente, Pasado, Futuro), línea del tiempo y los 4 duelos clave.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={onOpenTheory}
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-blue-700 px-3.5 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-blue-800"
+        >
+          Ir a Teoría 3×3
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
       </div>
 
       {/* Píldoras de filtro por bloque */}

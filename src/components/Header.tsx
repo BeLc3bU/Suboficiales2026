@@ -1,4 +1,4 @@
-import { BarChart3, Cloud, CloudOff, History, Loader2, Moon, Sun, UserCheck } from 'lucide-react';
+import { BarChart3, BookMarked, Cloud, CloudOff, History, Loader2, Moon, Sun, UserCheck } from 'lucide-react';
 import type { AppView, SyncStatus, ThemeMode } from '@/types';
 
 interface HeaderProps {
@@ -44,7 +44,7 @@ export function Header({
   }[syncStatus];
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#0f1626]/90">
+    <header className="print:hidden sticky top-0 z-40 border-b border-slate-200/80 bg-white/90 backdrop-blur-md dark:border-slate-800 dark:bg-[#0f1626]/90">
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5 sm:px-6">
         <button
           type="button"
@@ -70,6 +70,7 @@ export function Header({
             [
               ['dashboard', 'Inicio'],
               ['topics', 'Temario'],
+              ['theory', 'Teoría'],
               ['history', 'Histórico'],
               ['analytics', 'Progreso 70%'],
             ] as Array<[AppView, string]>
@@ -111,6 +112,21 @@ export function Header({
             <span className="hidden sm:inline max-w-[90px] truncate">
               {profileCode === 'master' ? 'Perfil' : profileCode}
             </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onNavigate('theory')}
+            className={`inline-flex md:hidden items-center gap-1 rounded-lg border px-2 py-1.5 text-xs font-semibold transition ${
+              view === 'theory'
+                ? 'border-blue-300 bg-blue-50 text-blue-700 dark:border-blue-700 dark:bg-blue-950/70 dark:text-blue-300'
+                : 'border-slate-200 bg-white text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800/80 dark:text-slate-200'
+            }`}
+            title="Teoría y Ficha 3×3"
+            aria-label="Abrir Teoría"
+          >
+            <BookMarked className="h-4 w-4" />
+            <span className="hidden xs:inline sm:inline">Teoría</span>
           </button>
 
           <button

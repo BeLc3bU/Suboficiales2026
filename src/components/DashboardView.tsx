@@ -2,6 +2,7 @@ import {
   AlertTriangle,
   ArrowRight,
   Award,
+  BookMarked,
   BookOpen,
   Brain,
   CheckCircle2,
@@ -293,6 +294,39 @@ export function DashboardView({
             </div>
           </div>
         </div>
+      </section>
+
+      {/* Bloque: Acceso rápido a Teoría */}
+      <section className="flex flex-col justify-between gap-3 rounded-2xl border border-indigo-200/80 bg-gradient-to-r from-indigo-50/90 via-blue-50/70 to-white p-4 shadow-sm sm:flex-row sm:items-center dark:border-indigo-900/60 dark:from-indigo-950/40 dark:via-blue-950/30 dark:to-slate-900">
+        <div className="flex items-start gap-3 sm:items-center">
+          <div className="rounded-xl bg-indigo-600/10 p-2.5 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+            <BookMarked className="h-5 w-5" />
+          </div>
+          <div>
+            <div className="flex items-center gap-2">
+              <span className="rounded-full bg-indigo-100 px-2 py-0.5 text-[11px] font-bold text-indigo-800 dark:bg-indigo-900/60 dark:text-indigo-200">
+                Teoría Visual 3×3
+              </span>
+              <span className="text-xs font-medium text-slate-500 dark:text-slate-400">
+                9 tiempos • 4 duelos • Mini test
+              </span>
+            </div>
+            <h3 className="mt-0.5 text-sm font-extrabold text-slate-900 dark:text-white">
+              Ficha Rápida de Tiempos Verbales y Usos
+            </h3>
+            <p className="text-xs text-slate-600 dark:text-slate-300">
+              Repasa fórmulas, chivatos de examen y modo ocultar usos antes de hacer un simulacro.
+            </p>
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => onNavigate('theory')}
+          className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-indigo-700"
+        >
+          Abrir Teoría
+          <ArrowRight className="h-3.5 w-3.5" />
+        </button>
       </section>
 
       {/* Próximos temas recomendados */}

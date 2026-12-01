@@ -193,6 +193,7 @@ export type SyncStatus = 'loading' | 'saving' | 'saved' | 'offline';
 export type AppView =
   | 'dashboard'
   | 'topics'
+  | 'theory'
   | 'quiz'
   | 'results'
   | 'history'

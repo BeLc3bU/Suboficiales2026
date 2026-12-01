@@ -9,6 +9,7 @@ import { PwaReloadPrompt } from '@/components/PwaReloadPrompt';
 import { QuizView } from '@/components/QuizView';
 import { ResultsView } from '@/components/ResultsView';
 import { StudySheetView } from '@/components/StudySheetView';
+import { TheoryView } from '@/components/TheoryView';
 import { TopicsView } from '@/components/TopicsView';
 import { useAppState } from '@/hooks/useAppState';
 import { resolveStudySheet } from '@/utils/studySheetResolver';
@@ -43,7 +44,7 @@ export function App() {
         onOpenProfileModal={() => setProfileModalOpen(true)}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-5 sm:px-6 md:pb-10">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 pb-24 pt-5 sm:px-6 md:pb-10 print:px-0 print:pb-0 print:pt-0">
         {state.isLoadingData ? (
           <div className="flex min-h-[50vh] flex-col items-center justify-center gap-3 text-slate-500">
             <div className="h-8 w-8 animate-spin rounded-full border-4 border-blue-600 border-t-transparent" />
@@ -91,6 +92,21 @@ export function App() {
                 getTopicProgress={state.getTopicProgress}
                 onStartTopicQuiz={state.startTopicQuiz}
                 onOpenStudySheet={openStudySheet}
+                onOpenTheory={() => {
+                  state.setView('theory');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              />
+            )}
+
+            {state.view === 'theory' && (
+              <TheoryView
+                topics={topics}
+                onStartTopicQuiz={state.startTopicQuiz}
+                onOpenTopics={() => {
+                  state.setView('topics');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
               />
             )}
 
@@ -176,7 +192,7 @@ export function App() {
         )}
       </main>
 
-      <footer className="hidden border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500 md:block dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
+      <footer className="print:hidden hidden border-t border-slate-200 bg-white py-4 text-center text-xs text-slate-500 md:block dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400">
         PATRONATO 2026 • Preparación para la Escala de Suboficiales • Sin penalización de fallos • Exige 70% de aciertos para Apto
       </footer>
 
